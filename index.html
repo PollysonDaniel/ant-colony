@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🐜 Ant Colony | AI + Manual Control</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">🐜</span>
+                <span class="logo-text">Ant Colony</span>
+                <span class="logo-badge">AI + Manual</span>
+            </div>
+            <div class="header-controls">
+                <button id="startBtn" class="btn btn-primary">▶ Start</button>
+                <button id="pauseBtn" class="btn btn-secondary">⏸ Pause</button>
+                <button id="resetBtn" class="btn btn-danger">🔄 Reset</button>
+            </div>
+        </header>
+
+        <!-- Main Canvas Area -->
+        <div class="canvas-wrapper">
+            <canvas id="antCanvas" width="900" height="600"></canvas>
+            <div class="control-indicator" id="controlIndicator">
+                <span>🤖 AI Mode - Ant moves automatically</span>
+            </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🐜</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Ant Status</span>
+                        <span class="stat-value" id="antStatus">AI Mode</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🍎</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Food Collected</span>
+                        <span class="stat-value" id="foodCount">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎒</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Carrying</span>
+                        <span class="stat-value" id="carryingStatus">No Food</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🍯</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Food Remaining</span>
+                        <span class="stat-value" id="foodRemaining">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Touch Controls (Mobile Only) -->
+            <div class="touch-panel" id="touchPanel">
+                <div class="touch-title">🎮 Touch Controls (Press & Hold)</div>
+                <div class="touch-dpad">
+                    <div class="touch-row">
+                        <button class="touch-btn touch-btn-hidden"></button>
+                        <button class="touch-btn" id="touchUp">▲</button>
+                        <button class="touch-btn touch-btn-hidden"></button>
+                    </div>
+                    <div class="touch-row">
+                        <button class="touch-btn" id="touchLeft">◀</button>
+                        <button class="touch-btn" id="touchCenter">●</button>
+                        <button class="touch-btn" id="touchRight">▶</button>
+                    </div>
+                    <div class="touch-row">
+                        <button class="touch-btn touch-btn-hidden"></button>
+                        <button class="touch-btn" id="touchDown">▼</button>
+                        <button class="touch-btn touch-btn-hidden"></button>
+                    </div>
+                </div>
+                <div class="touch-hint">Hold buttons to move | Release for AI mode</div>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend-bar">
+            <div class="legend-item"><div class="legend-dot" style="background: #4ade80;"></div><span>Your Ant</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background: #fb923c;"></div><span>Carrying Food</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background: #22c55e;"></div><span>Food Source</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background: #78350f;"></div><span>Nest</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background: #ef4444;"></div><span>Food Pheromone</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background: #3b82f6;"></div><span>Nest Pheromone</span></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
